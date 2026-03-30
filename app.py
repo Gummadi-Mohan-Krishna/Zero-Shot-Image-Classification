@@ -27,19 +27,19 @@ DOMAIN_CONFIG = {
     },
     "Skin Disease": {
         "keywords": ["skin", "human", "rash", "mole", "lesion", "dermatology", "hand", "arm", "face", "body"],
-        "note": "⚠️ **Note:** Please upload **only Clinical Skin images**to get a valid output.",
+        "note": "⚠️ **Note:** Please upload **only Clinical Skin images** to get a valid output.",
         "labels": ["Normal Skin", "eczema", "Melanoma", "psoriasis"],
         "forbidden": ["x-ray", "skeleton", "satellite", "aerial", "map", "building", "car", "leaf", "forest", "mountain"],
     },
     "Satellite Imagery": {
         "keywords": ["aerial", "satellite", "view", "map", "earth", "ground", "terrain", "infrastructure", "city", "river"],
-        "note": "⚠️ **Note:** Please upload **only Satellite or Aerial view images**to get a valid output.",
+        "note": "⚠️ **Note:** Please upload **only Satellite or Aerial view images** to get a valid output.",
         "labels": ["HIGHWAY", "RIVER", "INDUSTRIAL", "FOREST", "CROP"],
         "forbidden": ["close up", "leaf", "plant", "flower", "finger", "hand", "microscope", "human", "face", "macro"],
     },
-    "Agriculture": {
-        "keywords": ["leaf", "plant", "crop", "tree", "flower", "stem", "nature", "agriculture", "farm", "garden","mold","green"],
-        "note": "⚠️ **Note:** Please upload **only Leaf images**to get a valid output.",
+    "Agriculture Disease": {
+        "keywords": ["leaf", "plant", "crop", "tree", "flower", "stem", "nature", "Agriculture Disease", "farm", "garden","mold","green"],
+        "note": "⚠️ **Note:** Please upload **only Leaf images** to get a valid output.",
         "labels": ["POWDERY_MILDEW", "HEALTHY", "RUST", "EARLY BLIGHT", "LATE BLIGHT"],
         "forbidden": ["x-ray", "bone", "chest", "human", "car", "building", "city", "highway", "satellite", "map"],
     }
@@ -221,10 +221,10 @@ templates = {
             "satellite imagery showing seasonal crop growth",
             "a remote sensing scan of rural croplands",
             "an aerial photo of harvested or green crop areas",
-            "a satellite map showing precision agriculture fields"
+            "a satellite map showing precision Agriculture Disease fields"
         ]
     },
-    "Agriculture": {
+    "Agriculture Disease": {
         "POWDERY_MILDEW": [
             "a leaf covered in white powdery fungal mildew",
             "a plant leaf with white flour-like fungal spots",
@@ -243,11 +243,7 @@ templates = {
             "a healthy leaf without any spots or disease",
             "a clean green leaf with natural texture",
             "a plant leaf showing no signs of infection",
-            "a close-up of a healthy and vibrant green leaf",
-            "a leaf with clear veins and healthy color",
-            "a disease-free plant leaf in a garden",
-            "a perfectly green and healthy agricultural leaf",
-            "a leaf with no visible lesions or discoloration"
+            
         ],
         "RUST": [
             "a leaf with orange and brown rust spots",
@@ -437,7 +433,7 @@ The satellite image likely shows a river or flowing water body.
 
 Rivers appear as long winding structures that transport water across landscapes.  
 
-They are important for agriculture, ecosystems, and human settlements.  
+They are important for Agriculture Disease, ecosystems, and human settlements.  
 
 Satellite imagery is often used to monitor river flow, flooding, and environmental changes.  
 
@@ -477,7 +473,7 @@ They are essential for food production and rural economies.
 
 Satellite imagery is widely used to monitor crop health, irrigation, and yield prediction.  
 
-Remote sensing helps in precision agriculture and sustainable farming practices.
+Remote sensing helps in precision Agriculture Disease and sustainable farming practices.
 
 """,
 
@@ -503,7 +499,7 @@ Remote sensing supports urban planning and environmental impact assessment.
 
 
 
-"Agriculture": {
+"Agriculture Disease": {
 
 
 
@@ -646,7 +642,7 @@ if uploaded_file:
             label_mapping.append(label)
 
     with torch.no_grad():
-        if selected_domain in ["Lung X-ray", "Skin Disease", "Agriculture"]:
+        if selected_domain in ["Lung X-ray", "Skin Disease", "Agriculture Disease"]:
             img_in = biomed_preprocess(image).unsqueeze(0).to(device)
             txt_in = biomed_tokenizer(text_queries)
             curr_model = biomed_model
@@ -689,4 +685,4 @@ if uploaded_file:
         
         st.divider()
         st.subheader("🩺 Professional Explanation")
-        st.write(explanations[selected_domain][predicted_class])
+        st.write(explanations[selected_domain][predicted_class]) 
