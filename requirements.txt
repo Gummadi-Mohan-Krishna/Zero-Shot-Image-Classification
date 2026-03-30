@@ -1,0 +1,11 @@
+streamlit
+torch
+torchvision
+transformers
+Pillow
+numpy
+open-clip-torch
+timm
+ftfy
+regex
+tqdm
