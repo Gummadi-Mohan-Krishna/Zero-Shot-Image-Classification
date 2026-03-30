@@ -238,11 +238,16 @@ templates = {
             "a plant leaf struggling with white fungal disease"
         ],
         "HEALTHY": [
-            "a perfectly clean green leaf with no brown spots",
-    "a healthy plant leaf without any orange rust or fungal spots",
-    "a leaf with a uniform green surface and no lesions",
-    "a disease-free leaf that is not infected with rust",
-    "a clean leaf without any powdery mildew or blight",
+            "a perfectly healthy green plant leaf",
+            "a crop leaf with a uniform green surface",
+            "a healthy leaf without any spots or disease",
+            "a clean green leaf with natural texture",
+            "a plant leaf showing no signs of infection",
+            "a close-up of a healthy and vibrant green leaf",
+            "a leaf with clear veins and healthy color",
+            "a disease-free plant leaf in a garden",
+            "a perfectly green and healthy agricultural leaf",
+            "a leaf with no visible lesions or discoloration"
         ],
         "RUST": [
             "a leaf with orange and brown rust spots",
@@ -644,11 +649,6 @@ if uploaded_file:
         if selected_domain in ["Lung X-ray", "Skin Disease", "Agriculture"]:
             img_in = biomed_preprocess(image).unsqueeze(0).to(device)
             txt_in = biomed_tokenizer(text_queries)
-            curr_model = biomed_model
-        elif selected_domain == "Agriculture":
-            # UPDATED: Use BiomedCLIP for Agriculture to detect spots better
-            img_in = agrii_preprocess(image).unsqueeze(0).to(device)
-            txt_in = agrii_tokenizer(text_queries)
             curr_model = biomed_model
         else: # Satellite
             img_in = remote_preprocess(image).unsqueeze(0).to(device)
